@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #faf7f2;
+  --color-surface: #ffffff;
+  --color-linen: #f2ece3;
+  --color-border-warm: #e5ddd1;
+  --color-ink: #231c16;
+  --color-ink-muted: #6b5e52;
+  --color-brand: #b44b2a;
+  --color-brand-hover: #943b1f;
+  --color-brand-soft: #f9ebe5;
+  --color-basil: #1e6b45;
+  --color-basil-soft: #e8f4ed;
+  --color-crimson: #a12626;
+  --color-crimson-soft: #fbeaea;
+  --color-amber-deep: #8f5a12;
+  --color-amber-soft: #fdf3e1;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #faf7f2;
+  color: #231c16;
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dedicated print layout for thermal receipts and A4 daily recaps */
+@media print {
+  @page {
+    margin: 8mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .print-thermal-80 {
+    width: 72mm !important;
+    max-width: 72mm !important;
+    font-size: 11px !important;
+  }
+
+  .print-thermal-58 {
+    width: 50mm !important;
+    max-width: 50mm !important;
+    font-size: 10px !important;
+  }
+
+  .print-a4 {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}
