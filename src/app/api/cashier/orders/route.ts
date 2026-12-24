@@ -1,3 +1,4 @@
+import { assertRateLimit } from "@/lib/rate-limit";
 import {
   assertSameOrigin,
   handleApiError,
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
   try {
     assertSameOrigin(request);
     const user = await requireRole(["cashier", "admin"]);
+    assertRateLimit(`order:${user.id}`, 60, 60_000);
     const body = await parseJsonBody(request);
     const parsed = createOrderSchema.parse(body);
 

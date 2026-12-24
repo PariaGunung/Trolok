@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { getPublicRestaurantName } from "@/lib/env";
+import { CookieNotice } from "@/components/legal/CookieNotice";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -35,7 +36,11 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${fraunces.variable}`}
     >
       <body className="min-h-screen antialiased selection:bg-[#f9ebe5] selection:text-[#943b1f]">
+        <a href="#konten-utama" className="skip-link no-print">
+          Lewati ke konten utama
+        </a>
         {children}
+        <CookieNotice />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Loader2, Lock } from "lucide-react";
 
@@ -93,7 +94,7 @@ export function LoginForm() {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="Masukkan username staff"
-          className="w-full rounded-xl border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/15"
+          className="w-full rounded-xl border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/15"
         />
       </div>
 
@@ -114,7 +115,7 @@ export function LoginForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Masukkan password"
-          className="w-full rounded-xl border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/15"
+          className="w-full rounded-xl border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/15"
         />
       </div>
 
@@ -136,6 +137,10 @@ export function LoginForm() {
           </>
         )}
       </button>
+      <p className="text-center text-xs text-ink-muted">
+        Khusus staf. Lihat{" "}
+        <Link href="/privacy" className="underline">Kebijakan Privasi</Link>.
+      </p>
     </form>
   );
 }

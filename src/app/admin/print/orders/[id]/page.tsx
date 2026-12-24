@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/require-admin-page";
 import { notFound } from "next/navigation";
 import { getPublicRestaurantName } from "@/lib/env";
 import { uuidParamSchema } from "@/modules/menu/schema";
@@ -11,6 +12,7 @@ interface PageProps {
 }
 
 export default async function AdminPrintOrderPage({ params }: PageProps) {
+  await requireAdminPage();
   const { id } = await params;
   const parsed = uuidParamSchema.safeParse(id);
   if (!parsed.success) {

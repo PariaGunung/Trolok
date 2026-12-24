@@ -1,3 +1,4 @@
+import { assertRateLimit, getClientIp } from "@/lib/rate-limit";
 import {
   assertSameOrigin,
   handleApiError,
@@ -15,8 +16,12 @@ import {
 export async function POST(request: Request) {
   try {
     assertSameOrigin(request);
+    const ip = getClientIp(request);
+    assertRateLimit(`login-ip:${ip}`, 30, 15 * 60_000);
     const body = await parseJsonBody(request);
     const parsed = loginSchema.parse(body);
+    assertRateLimit(`login-user:${parsed.username}:${ip}`, 5, 15 * 60_000);
+    assertRateLimit(`login-user-all:${parsed.username}`, 50, 15 * 60_000);
 
     const { user, token } = await authenticateUser(parsed);
     const response = okResponse({ user });

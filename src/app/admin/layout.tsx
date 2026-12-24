@@ -28,7 +28,7 @@ export default async function AdminLayout({
           active="cashier"
           restaurantName={restaurantName}
         />
-        <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-4 py-16 text-center">
+        <main id="konten-utama" className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-4 py-16 text-center">
           <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-crimson-soft text-crimson">
             <ShieldAlert className="h-7 w-7" aria-hidden="true" />
           </span>
@@ -59,7 +59,7 @@ export default async function AdminLayout({
         active="admin-orders"
         restaurantName={restaurantName}
       />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+      <main id="konten-utama" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
         {children}
       </main>
     </div>

@@ -4,7 +4,11 @@ const serverEnvSchema = z.object({
   DATABASE_URL: z.string().min(1, "DATABASE_URL wajib diisi"),
   SESSION_SECRET: z
     .string()
-    .min(32, "SESSION_SECRET minimal 32 karakter acak"),
+    .min(32, "SESSION_SECRET minimal 32 karakter acak")
+    .refine(
+      (value) => !value.startsWith("replace-with"),
+      "SESSION_SECRET masih memakai contoh dari .env.example"
+    ),
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),

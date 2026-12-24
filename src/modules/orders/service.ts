@@ -194,6 +194,14 @@ export async function createOrder(
       }
 
       const pricing = calculateOrderPricing(input.items, menuMap);
+      // Kolom total bertipe INTEGER 32-bit
+      if (pricing.totalAmount > 2_147_483_647) {
+        throw new AppError(
+          400,
+          "TOTAL_TOO_LARGE",
+          "Total order melebihi batas maksimum."
+        );
+      }
       const todayKeyWib = getTodayDateKeyWib();
       const orderNumber = await generateNextOrderNumber(tx, todayKeyWib);
       const cleanNote = input.note?.trim();

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 import { AppError } from "@/lib/api-response";
-import { verifyPassword } from "./password";
+import { hashPassword, verifyPassword } from "./password";
 import {
   readSessionTokenFromCookies,
   signSessionToken,
@@ -8,6 +8,14 @@ import {
   type SessionUser,
 } from "./session";
 import type { LoginInput } from "./schema";
+
+// Hash pembanding dari nilai acak, dibuat sekali per proses, agar waktu respons
+// sama untuk username yang ada maupun tidak ada.
+let dummyHash: Promise<string> | null = null;
+function getDummyHash(): Promise<string> {
+  dummyHash ??= hashPassword(crypto.randomUUID());
+  return dummyHash;
+}
 
 export async function authenticateUser(
   input: LoginInput
@@ -24,16 +32,11 @@ export async function authenticateUser(
     },
   });
 
-  if (!found || !found.isActive) {
-    throw new AppError(
-      401,
-      "INVALID_CREDENTIALS",
-      "Username atau password tidak sesuai."
-    );
-  }
-
-  const valid = await verifyPassword(input.password, found.passwordHash);
-  if (!valid) {
+  const valid = await verifyPassword(
+    input.password,
+    found?.passwordHash ?? (await getDummyHash())
+  );
+  if (!found || !found.isActive || !valid) {
     throw new AppError(
       401,
       "INVALID_CREDENTIALS",

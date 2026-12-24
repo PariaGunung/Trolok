@@ -43,21 +43,20 @@ export function PublicMenuCatalog({
             Daftar Menu
           </h2>
           <p className="mt-1 text-sm text-ink-muted">
-            Harga dan status ketersediaan diperbarui langsung oleh dapur.
+            Harga dan status ketersediaan diperbarui oleh pengelola.
           </p>
         </div>
 
         {/* Category Filter Tabs */}
         <div
-          role="tablist"
+          role="group"
           aria-label="Filter kategori menu"
           className="flex flex-wrap gap-2"
         >
           <button
             id="filter-cat-semua"
             type="button"
-            role="tab"
-            aria-selected={activeSlug === "semua"}
+                        aria-pressed={activeSlug === "semua"}
             onClick={() => setActiveSlug("semua")}
             className={`rounded-full px-4 py-2 text-sm font-medium transition ${
               activeSlug === "semua"
@@ -76,8 +75,7 @@ export function PublicMenuCatalog({
                 key={cat.id}
                 id={`filter-cat-${cat.slug}`}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
+                                aria-pressed={isActive}
                 onClick={() => setActiveSlug(cat.slug)}
                 className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                   isActive
@@ -107,14 +105,14 @@ export function PublicMenuCatalog({
               className={`group overflow-hidden rounded-2xl border border-border-warm bg-surface transition ${
                 item.isAvailable
                   ? "hover:border-brand/30 hover:shadow-[0_12px_32px_-18px_rgba(35,28,22,0.28)]"
-                  : "opacity-80"
+                  : ""
               }`}
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-linen">
                 {item.imageUrl ? (
                   <Image
                     src={item.imageUrl}
-                    alt={item.name}
+                    alt={`Ilustrasi ${item.name}`}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className={`object-cover transition duration-500 ${
@@ -126,7 +124,7 @@ export function PublicMenuCatalog({
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-ink-muted">
                     <UtensilsCrossed className="h-8 w-8 opacity-45" aria-hidden="true" />
-                    <span className="text-xs font-medium uppercase tracking-wider opacity-70">
+                    <span className="text-xs font-medium uppercase tracking-wider">
                       {item.categoryName}
                     </span>
                   </div>

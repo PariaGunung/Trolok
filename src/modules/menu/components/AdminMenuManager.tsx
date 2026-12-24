@@ -9,6 +9,7 @@ import {
   Plus,
   X,
 } from "lucide-react";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { formatRupiah } from "@/lib/format";
 import type { MenuItemDTO, PublicCategoryDTO } from "@/modules/menu/types";
 
@@ -56,6 +57,9 @@ export function AdminMenuManager({
     imageUrl: "",
     isAvailable: true,
   });
+  const dialogRef = useDialogFocus(menuModalOpen, () =>
+    setMenuModalOpen(false)
+  );
   const [savingMenu, setSavingMenu] = useState<boolean>(false);
   const [togglingId, setTogglingId] = useState<string | null>(null);
 
@@ -414,7 +418,7 @@ export function AdminMenuManager({
               value={newCategoryName}
               onChange={(e) => setNewCategoryName(e.target.value)}
               placeholder="Mis. Dessert"
-              className="rounded-xl border border-border-warm bg-cream px-3 py-1.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand focus:bg-surface focus:outline-none"
+              className="rounded-xl border border-border-warm bg-cream px-3 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:bg-surface focus:outline-none"
             />
           </div>
           <div className="w-24">
@@ -555,6 +559,7 @@ export function AdminMenuManager({
       {/* Modal Tambah / Edit Menu */}
       {menuModalOpen && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="menu-modal-title"

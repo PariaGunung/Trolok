@@ -38,7 +38,13 @@ export const createOrderSchema = z
 
 export const dateQuerySchema = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal harus YYYY-MM-DD");
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal harus YYYY-MM-DD")
+  .refine((value) => {
+    const date = new Date(`${value}T00:00:00Z`);
+    return (
+      !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value)
+    );
+  }, "Tanggal tidak valid");
 
 export const adminOrdersQuerySchema = z.object({
   date: dateQuerySchema.optional(),

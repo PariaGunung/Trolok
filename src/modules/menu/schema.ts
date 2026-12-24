@@ -55,10 +55,8 @@ const imageUrlSchema = z
   .max(500, "URL gambar terlalu panjang")
   .refine(
     (val) =>
-      val.startsWith("/") ||
-      val.startsWith("https://") ||
-      val.startsWith("http://"),
-    "URL gambar harus diawali /, http://, atau https://"
+      /^\/(?![/\\])/.test(val) || val.startsWith("https://"),
+    "URL gambar harus diawali / (file lokal) atau https://"
   )
   .nullable();
 

@@ -22,7 +22,7 @@ export default async function CashierLayout({
         active="cashier"
         restaurantName={getPublicRestaurantName()}
       />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+      <main id="konten-utama" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
         {children}
       </main>
     </div>

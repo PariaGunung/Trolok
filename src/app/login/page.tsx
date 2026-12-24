@@ -16,7 +16,7 @@ export default async function LoginPage() {
   const restaurantName = getPublicRestaurantName();
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-cream px-4 py-12">
+    <main id="konten-utama" className="flex min-h-screen flex-col items-center justify-center bg-cream px-4 py-12">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white shadow-sm">

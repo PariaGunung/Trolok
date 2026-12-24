@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/require-admin-page";
 import { getPublicRestaurantName } from "@/lib/env";
 import { getTodayDateKeyWib } from "@/lib/format";
 import { dateQuerySchema } from "@/modules/orders/schema";
@@ -11,6 +12,7 @@ interface PageProps {
 }
 
 export default async function AdminPrintDailyPage({ searchParams }: PageProps) {
+  await requireAdminPage();
   const { date } = await searchParams;
   const parsed = date ? dateQuerySchema.safeParse(date) : null;
   const effectiveDate =

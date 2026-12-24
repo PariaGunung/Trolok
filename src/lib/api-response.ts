@@ -118,9 +118,23 @@ export function assertSameOrigin(request: Request): void {
   }
 }
 
+const MAX_BODY_BYTES = 64 * 1024;
+
 export async function parseJsonBody(request: Request): Promise<unknown> {
+  const tooLarge = new AppError(
+    413,
+    "PAYLOAD_TOO_LARGE",
+    "Ukuran data terlalu besar."
+  );
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) {
+    throw tooLarge;
+  }
+  const text = await request.text();
+  if (Buffer.byteLength(text) > MAX_BODY_BYTES) {
+    throw tooLarge;
+  }
   try {
-    return await request.json();
+    return JSON.parse(text) as unknown;
   } catch {
     throw new AppError(400, "INVALID_JSON", "Body JSON tidak valid.");
   }

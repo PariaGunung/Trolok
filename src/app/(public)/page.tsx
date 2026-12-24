@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MessageCircle, UtensilsCrossed, Clock, MapPin } from "lucide-react";
 import { getPublicRestaurantName } from "@/lib/env";
+import { getBusinessDetails } from "@/lib/business";
 import { buildWhatsappReservationUrl } from "@/lib/whatsapp";
 import { getMenuCatalog } from "@/modules/menu/service";
 import { PublicMenuCatalog } from "@/modules/menu/components/PublicMenuCatalog";
@@ -9,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function PublicHomePage() {
   const restaurantName = getPublicRestaurantName();
+  const business = getBusinessDetails();
   const whatsappUrl = buildWhatsappReservationUrl();
   const catalog = await getMenuCatalog();
 
@@ -39,13 +41,13 @@ export default async function PublicHomePage() {
         </div>
       </header>
 
-      <main className="flex-1">
+      <main id="konten-utama" className="flex-1">
         {/* Editorial Hero */}
         <section className="border-b border-border-warm bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
             <div className="max-w-2xl">
               <h1 className="font-display text-4xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-5xl">
-                Masakan hangat setiap hari, disajikan segar dari dapur kami.
+                Lihat menu dan harga terbaru kami.
               </h1>
               <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
                 Jelajahi menu lengkap {restaurantName} beserta harga dan
@@ -75,7 +77,7 @@ export default async function PublicHomePage() {
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-ink-muted">
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-                  Buka setiap hari, 10.00 – 22.00 WIB
+                  {business.hours}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
@@ -119,7 +121,21 @@ export default async function PublicHomePage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border-warm bg-surface">
+      <footer className="border-t border-border-warm bg-surface pb-24">
+        <div className="mx-auto max-w-6xl px-4 pt-6 text-xs leading-relaxed text-ink-muted sm:px-6">
+          <address className="not-italic">
+            {business.legalName} · {business.address}
+            <br />
+            Email: {business.email} · WhatsApp: {business.phone}
+          </address>
+          <p className="mt-2">Foto menu adalah ilustrasi buatan AI; sajian asli dapat berbeda.</p>
+          <nav aria-label="Informasi legal" className="mt-3 flex flex-wrap gap-4 underline underline-offset-4">
+            <Link href="/privacy">Privasi</Link>
+            <Link href="/terms">Syarat Layanan</Link>
+            <Link href="/refund">Pengembalian Dana</Link>
+            <Link href="/cookies">Cookie</Link>
+          </nav>
+        </div>
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-ink-muted sm:flex-row sm:px-6">
           <p>
             &copy; {new Date().getFullYear()} {restaurantName}. Katalog menu

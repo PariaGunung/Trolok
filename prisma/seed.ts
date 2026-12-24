@@ -20,6 +20,14 @@ async function main(): Promise<void> {
     );
   }
 
+  for (const password of [adminPassword, cashierPassword]) {
+    if (password.length < 12 || password.startsWith("change-")) {
+      throw new Error(
+        "Password seed minimal 12 karakter dan tidak boleh memakai contoh dari .env.example."
+      );
+    }
+  }
+
   const [adminHash, cashierHash] = await Promise.all([
     bcrypt.hash(adminPassword, 12),
     bcrypt.hash(cashierPassword, 12),
@@ -130,7 +138,7 @@ async function main(): Promise<void> {
       categoryId: minumanId,
       name: "Es Matcha Latte",
       description:
-        "Bubuk matcha Uji kualitas ceremonial dengan susu dingin lembut dan manis seimbang.",
+        "Bubuk matcha dengan susu dingin lembut dan manis seimbang.",
       price: 25000,
       isAvailable: false,
       imageUrl: null,
@@ -179,7 +187,8 @@ async function main(): Promise<void> {
 
   // Seed 2 initial sample orders only when orders table is empty
   const existingOrders = await prisma.order.count();
-  if (existingOrders === 0) {
+  // Order contoh tidak boleh masuk ke data penjualan produksi
+  if (existingOrders === 0 && process.env.NODE_ENV !== "production") {
     const nasiGoreng = menuByName.get("Nasi Goreng Kampung Trolok");
     const kopiSusu = menuByName.get("Es Kopi Susu Gula Aren");
     const ayamBakar = menuByName.get("Ayam Bakar Madu");
