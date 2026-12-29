@@ -93,6 +93,10 @@ export function PublicMenuCatalog({
       </div>
 
       {/* Menu Grid (Read-only public catalog — NO cart or checkout controls) */}
+      <div
+        role="tabpanel"
+        aria-label={`Menu kategori ${activeSlug === "semua" ? "Semua" : activeSlug}`}
+      >
       {filteredItems.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-border-warm bg-surface p-12 text-center">
           <p className="text-sm font-medium text-ink">
@@ -107,14 +111,16 @@ export function PublicMenuCatalog({
               className={`group overflow-hidden rounded-2xl border border-border-warm bg-surface transition ${
                 item.isAvailable
                   ? "hover:border-brand/30 hover:shadow-[0_12px_32px_-18px_rgba(35,28,22,0.28)]"
-                  : "opacity-80"
+                  : "opacity-85"
               }`}
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-linen">
                 {item.imageUrl ? (
                   <Image
                     src={item.imageUrl}
-                    alt={item.name}
+                    alt={`${item.name} — ${item.categoryName} (${
+                      item.isAvailable ? "Tersedia" : "Habis"
+                    })`}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className={`object-cover transition duration-500 ${
@@ -124,9 +130,13 @@ export function PublicMenuCatalog({
                     }`}
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-ink-muted">
-                    <UtensilsCrossed className="h-8 w-8 opacity-45" aria-hidden="true" />
-                    <span className="text-xs font-medium uppercase tracking-wider opacity-70">
+                  <div
+                    role="img"
+                    aria-label={`Foto belum tersedia untuk ${item.name}`}
+                    className="flex h-full w-full flex-col items-center justify-center gap-2 text-ink-muted"
+                  >
+                    <UtensilsCrossed className="h-8 w-8 opacity-60" aria-hidden="true" />
+                    <span className="text-xs font-medium uppercase tracking-wider">
                       {item.categoryName}
                     </span>
                   </div>
@@ -175,6 +185,7 @@ export function PublicMenuCatalog({
           ))}
         </div>
       )}
+      </div>
     </section>
   );
 }

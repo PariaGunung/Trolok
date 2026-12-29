@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -71,6 +71,17 @@ export function AdminMenuManager({
     type: "success" | "error";
     message: string;
   } | null>(null);
+
+  useEffect(() => {
+    if (!menuModalOpen) return;
+    function onKeyDown(event: KeyboardEvent): void {
+      if (event.key === "Escape") {
+        setMenuModalOpen(false);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuModalOpen]);
 
   const visibleItems =
     filterCategoryId === "all"

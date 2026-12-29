@@ -359,7 +359,7 @@ export function CashierPosWorkspace({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari menu..."
-                className="w-full rounded-xl border border-border-warm bg-cream py-1.5 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/15"
+                className="w-full rounded-xl border border-border-warm bg-cream py-1.5 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/15"
               />
             </div>
           </div>
@@ -570,7 +570,7 @@ export function CashierPosWorkspace({
                         value={line.note}
                         onChange={(e) => updateLineNote(line.key, e.target.value)}
                         placeholder="Catatan item (mis. pedas, tanpa es)"
-                        className="mt-2 w-full rounded-lg border border-border-warm bg-surface px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-muted/60 focus:border-brand focus:outline-none"
+                        className="mt-2 w-full rounded-lg border border-border-warm bg-surface px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none"
                       />
                     </li>
                   );
@@ -593,7 +593,7 @@ export function CashierPosWorkspace({
                   value={orderNote}
                   onChange={(e) => setOrderNote(e.target.value)}
                   placeholder="Contoh: Meja 04 - Dine In"
-                  className="w-full rounded-xl border border-border-warm bg-cream px-3 py-2 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand focus:bg-surface focus:outline-none"
+                  className="w-full rounded-xl border border-border-warm bg-cream px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:bg-surface focus:outline-none"
                 />
               </div>
 
@@ -632,7 +632,7 @@ export function CashierPosWorkspace({
                   <span className="block text-xs font-medium text-ink-muted">
                     Estimasi Total
                   </span>
-                  <span className="block text-[10px] text-ink-muted/80">
+                  <span className="block text-[10px] text-ink-muted">
                     Total final dihitung di server
                   </span>
                 </div>

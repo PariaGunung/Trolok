@@ -1,10 +1,27 @@
 import { z } from "zod";
 
+const PLACEHOLDER_SECRETS = new Set([
+  "replace-with-at-least-32-random-characters",
+  "changeme",
+  "secret",
+]);
+
 const serverEnvSchema = z.object({
-  DATABASE_URL: z.string().min(1, "DATABASE_URL wajib diisi"),
+  DATABASE_URL: z
+    .string()
+    .min(1, "DATABASE_URL wajib diisi")
+    .refine(
+      (val) =>
+        val.startsWith("postgres://") || val.startsWith("postgresql://"),
+      "DATABASE_URL harus menggunakan skema postgres:// atau postgresql://"
+    ),
   SESSION_SECRET: z
     .string()
-    .min(32, "SESSION_SECRET minimal 32 karakter acak"),
+    .min(32, "SESSION_SECRET minimal 32 karakter acak")
+    .refine(
+      (val) => !PLACEHOLDER_SECRETS.has(val.trim().toLowerCase()),
+      "SESSION_SECRET tidak boleh memakai nilai placeholder dari .env.example"
+    ),
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),

@@ -6,6 +6,7 @@ import {
   parseJsonBody,
 } from "@/lib/api-response";
 import { requireRole } from "@/lib/auth-guard";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import {
   adminMenuQuerySchema,
   createMenuItemSchema,
@@ -40,7 +41,12 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     assertSameOrigin(request);
-    await requireRole(["admin"]);
+    const user = await requireRole(["admin"]);
+    enforceRateLimit(`admin-write:${user.id}`, {
+      windowMs: 60 * 1000,
+      maxRequests: 60,
+    });
+
     const body = await parseJsonBody(request);
     const parsed = createMenuItemSchema.parse(body);
 

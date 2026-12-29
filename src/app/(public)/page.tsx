@@ -4,6 +4,7 @@ import { getPublicRestaurantName } from "@/lib/env";
 import { buildWhatsappReservationUrl } from "@/lib/whatsapp";
 import { getMenuCatalog } from "@/modules/menu/service";
 import { PublicMenuCatalog } from "@/modules/menu/components/PublicMenuCatalog";
+import { CookieNoticeBanner } from "@/components/ui/CookieNoticeBanner";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,11 @@ export default async function PublicHomePage() {
   const catalog = await getMenuCatalog();
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream">
+    <div className="flex min-h-screen flex-col bg-cream pb-20 sm:pb-0">
+      <a href="#main-content" className="skip-link">
+        Lewati ke konten utama
+      </a>
+
       {/* Header */}
       <header className="sticky top-0 z-20 border-b border-border-warm bg-cream/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
@@ -39,7 +44,7 @@ export default async function PublicHomePage() {
         </div>
       </header>
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Editorial Hero */}
         <section className="border-b border-border-warm bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
@@ -82,6 +87,11 @@ export default async function PublicHomePage() {
                   Dine-in &amp; Takeaway langsung di kasir
                 </span>
               </div>
+              <p className="mt-2 text-xs text-ink-muted">
+                Harga tercantum dalam Rupiah. Tidak ada checkout online atau biaya
+                tersembunyi di website ini; ketentuan pajak/biaya layanan (bila
+                ada) dikonfirmasi langsung di kasir.
+              </p>
             </div>
           </div>
         </section>
@@ -120,19 +130,44 @@ export default async function PublicHomePage() {
 
       {/* Footer */}
       <footer className="border-t border-border-warm bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-ink-muted sm:flex-row sm:px-6">
-          <p>
-            &copy; {new Date().getFullYear()} {restaurantName}. Katalog menu
-            publik resmi.
-          </p>
-          <Link
-            href="/login"
-            className="font-medium text-ink-muted underline-offset-4 transition hover:text-ink hover:underline"
+        <div className="mx-auto max-w-6xl space-y-4 px-4 py-6 text-xs text-ink-muted sm:px-6">
+          <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+            <p className="text-center sm:text-left">
+              &copy; {new Date().getFullYear()} {restaurantName}. Alamat usaha:{" "}
+              <span>[Wajib diisi pemilik resto]</span>.
+            </p>
+            <Link
+              href="/login"
+              className="font-medium text-ink underline-offset-4 transition hover:text-brand hover:underline"
+            >
+              Login Staff (Cashier / Admin)
+            </Link>
+          </div>
+
+          <nav
+            aria-label="Tautan kebijakan dan informasi"
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-border-warm/70 pt-4 sm:justify-start"
           >
-            Login Staff (Cashier / Admin)
-          </Link>
+            <Link href="/privacy" className="hover:text-ink hover:underline">
+              Kebijakan Privasi
+            </Link>
+            <Link href="/terms" className="hover:text-ink hover:underline">
+              Syarat &amp; Ketentuan
+            </Link>
+            <Link
+              href="/refund-policy"
+              className="hover:text-ink hover:underline"
+            >
+              Kebijakan Pengembalian Dana
+            </Link>
+            <Link href="/cookies" className="hover:text-ink hover:underline">
+              Kebijakan Cookie
+            </Link>
+          </nav>
         </div>
       </footer>
+
+      <CookieNoticeBanner />
     </div>
   );
 }

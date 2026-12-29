@@ -5,6 +5,7 @@ import {
   parseJsonBody,
 } from "@/lib/api-response";
 import { requireRole } from "@/lib/auth-guard";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import { createOrderSchema, dateQuerySchema } from "@/modules/orders/schema";
 import {
   createOrder,
@@ -31,6 +32,11 @@ export async function POST(request: Request) {
   try {
     assertSameOrigin(request);
     const user = await requireRole(["cashier", "admin"]);
+    enforceRateLimit(`cashier-order:${user.id}`, {
+      windowMs: 60 * 1000,
+      maxRequests: 60,
+    });
+
     const body = await parseJsonBody(request);
     const parsed = createOrderSchema.parse(body);
 
