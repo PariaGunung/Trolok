@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Loader2, Lock } from "lucide-react";
 
@@ -93,7 +94,7 @@ export function LoginForm() {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="Masukkan username staff"
-          className="w-full rounded-xl border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/15"
+          className="w-full rounded-xl border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20"
         />
       </div>
 
@@ -114,7 +115,7 @@ export function LoginForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Masukkan password"
-          className="w-full rounded-xl border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/15"
+          className="w-full rounded-xl border border-border-warm bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/20"
         />
       </div>
 
@@ -136,6 +137,20 @@ export function LoginForm() {
           </>
         )}
       </button>
+
+      <p className="pt-1 text-center text-xs leading-relaxed text-ink-muted">
+        Khusus staff resmi. Dengan masuk, cookie sesi esensial{" "}
+        <code className="rounded bg-linen px-1 py-0.5 text-[11px]">HttpOnly</code>{" "}
+        akan dipasang sesuai{" "}
+        <Link href="/cookies" className="font-medium underline hover:text-ink">
+          Kebijakan Cookie
+        </Link>{" "}
+        dan{" "}
+        <Link href="/privacy" className="font-medium underline hover:text-ink">
+          Kebijakan Privasi
+        </Link>
+        .
+      </p>
     </form>
   );
 }

@@ -6,15 +6,15 @@
   --color-linen: #f2ece3;
   --color-border-warm: #e5ddd1;
   --color-ink: #231c16;
-  --color-ink-muted: #6b5e52;
-  --color-brand: #b44b2a;
-  --color-brand-hover: #943b1f;
+  --color-ink-muted: #5c5045;
+  --color-brand: #a54224;
+  --color-brand-hover: #87341b;
   --color-brand-soft: #f9ebe5;
-  --color-basil: #1e6b45;
+  --color-basil: #1a5f3d;
   --color-basil-soft: #e8f4ed;
-  --color-crimson: #a12626;
+  --color-crimson: #962222;
   --color-crimson-soft: #fbeaea;
-  --color-amber-deep: #8f5a12;
+  --color-amber-deep: #7f4e0e;
   --color-amber-soft: #fdf3e1;
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -28,6 +28,29 @@ body {
   background-color: #faf7f2;
   color: #231c16;
   font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Keyboard navigation focus ring (WCAG AA visible focus) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #a54224;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #231c16;
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0 0 0.75rem 0;
+}
+
+.skip-link:focus {
+  left: 0;
 }
 
 .tabular-nums {

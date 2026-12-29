@@ -1,4 +1,15 @@
 import { z } from "zod";
+import { hasUnsafeControlChars } from "@/lib/api-response";
+
+const safeOptionalNote = z
+  .string()
+  .trim()
+  .max(255, "Catatan maksimal 255 karakter")
+  .refine(
+    (val) => !hasUnsafeControlChars(val),
+    "Catatan tidak boleh mengandung karakter kontrol tersembunyi"
+  )
+  .optional();
 
 export const orderItemInputSchema = z
   .object({
@@ -8,11 +19,7 @@ export const orderItemInputSchema = z
       .int("Jumlah harus bilangan bulat")
       .min(1, "Jumlah minimal 1")
       .max(99, "Jumlah maksimal 99 per baris"),
-    note: z
-      .string()
-      .trim()
-      .max(255, "Catatan item maksimal 255 karakter")
-      .optional(),
+    note: safeOptionalNote,
   })
   .strict();
 
@@ -24,11 +31,7 @@ export const createOrderSchema = z
   .object({
     idempotencyKey: z.string().uuid("idempotencyKey harus UUID v4 yang valid"),
     status: z.enum(["RECORDED", "PAID"]).default("PAID"),
-    note: z
-      .string()
-      .trim()
-      .max(255, "Catatan order maksimal 255 karakter")
-      .optional(),
+    note: safeOptionalNote,
     items: z
       .array(orderItemInputSchema)
       .min(1, "Pesanan wajib memiliki minimal 1 item")

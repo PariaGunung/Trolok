@@ -1,4 +1,16 @@
 import { z } from "zod";
+import { hasUnsafeControlChars } from "@/lib/api-response";
+
+const safeText = (min: number, max: number, minMsg: string, maxMsg: string) =>
+  z
+    .string()
+    .trim()
+    .min(min, minMsg)
+    .max(max, maxMsg)
+    .refine(
+      (val) => !hasUnsafeControlChars(val),
+      "Teks tidak boleh mengandung karakter kontrol tersembunyi"
+    );
 
 export const uuidParamSchema = z.string().uuid("ID tidak valid");
 
@@ -14,11 +26,12 @@ export const adminMenuQuerySchema = z.object({
 
 export const createCategorySchema = z
   .object({
-    name: z
-      .string()
-      .trim()
-      .min(2, "Nama kategori minimal 2 karakter")
-      .max(60, "Nama kategori maksimal 60 karakter"),
+    name: safeText(
+      2,
+      60,
+      "Nama kategori minimal 2 karakter",
+      "Nama kategori maksimal 60 karakter"
+    ),
     sortOrder: z
       .number()
       .int("Urutan harus bilangan bulat")
@@ -30,12 +43,12 @@ export const createCategorySchema = z
 
 export const updateCategorySchema = z
   .object({
-    name: z
-      .string()
-      .trim()
-      .min(2, "Nama kategori minimal 2 karakter")
-      .max(60, "Nama kategori maksimal 60 karakter")
-      .optional(),
+    name: safeText(
+      2,
+      60,
+      "Nama kategori minimal 2 karakter",
+      "Nama kategori maksimal 60 karakter"
+    ).optional(),
     sortOrder: z
       .number()
       .int("Urutan harus bilangan bulat")
@@ -55,25 +68,27 @@ const imageUrlSchema = z
   .max(500, "URL gambar terlalu panjang")
   .refine(
     (val) =>
-      val.startsWith("/") ||
-      val.startsWith("https://") ||
-      val.startsWith("http://"),
-    "URL gambar harus diawali /, http://, atau https://"
+      (val.startsWith("/") && !val.startsWith("//")) ||
+      val.startsWith("https://"),
+    "URL gambar harus berupa path lokal (/images/...) atau URL https://"
   )
   .nullable();
 
 export const createMenuItemSchema = z
   .object({
     categoryId: z.string().uuid("Kategori tidak valid"),
-    name: z
-      .string()
-      .trim()
-      .min(2, "Nama menu minimal 2 karakter")
-      .max(120, "Nama menu maksimal 120 karakter"),
-    description: z
-      .string()
-      .trim()
-      .max(300, "Deskripsi maksimal 300 karakter")
+    name: safeText(
+      2,
+      120,
+      "Nama menu minimal 2 karakter",
+      "Nama menu maksimal 120 karakter"
+    ),
+    description: safeText(
+      0,
+      300,
+      "",
+      "Deskripsi maksimal 300 karakter"
+    )
       .nullable()
       .optional(),
     price: z
@@ -89,16 +104,18 @@ export const createMenuItemSchema = z
 export const updateMenuItemSchema = z
   .object({
     categoryId: z.string().uuid("Kategori tidak valid").optional(),
-    name: z
-      .string()
-      .trim()
-      .min(2, "Nama menu minimal 2 karakter")
-      .max(120, "Nama menu maksimal 120 karakter")
-      .optional(),
-    description: z
-      .string()
-      .trim()
-      .max(300, "Deskripsi maksimal 300 karakter")
+    name: safeText(
+      2,
+      120,
+      "Nama menu minimal 2 karakter",
+      "Nama menu maksimal 120 karakter"
+    ).optional(),
+    description: safeText(
+      0,
+      300,
+      "",
+      "Deskripsi maksimal 300 karakter"
+    )
       .nullable()
       .optional(),
     price: z

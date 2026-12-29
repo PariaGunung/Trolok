@@ -6,6 +6,7 @@ import {
   parseJsonBody,
 } from "@/lib/api-response";
 import { requireRole } from "@/lib/auth-guard";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import {
   updateCategorySchema,
   uuidParamSchema,
@@ -19,7 +20,12 @@ interface RouteContext {
 export async function PATCH(request: Request, context: RouteContext) {
   try {
     assertSameOrigin(request);
-    await requireRole(["admin"]);
+    const user = await requireRole(["admin"]);
+    enforceRateLimit(`admin-write:${user.id}`, {
+      windowMs: 60 * 1000,
+      maxRequests: 60,
+    });
+
     const { id } = await context.params;
     const validId = uuidParamSchema.parse(id);
     const body = await parseJsonBody(request);
